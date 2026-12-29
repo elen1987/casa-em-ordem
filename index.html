@@ -95,6 +95,136 @@ input,select{min-height:45px;border-radius:14px}
 .btn{border-radius:14px}
 @media(max-width:420px){main{padding:14px 12px 40px}.task-card>summary{padding:15px 13px}.task-title{font-size:16px}.task-emoji{width:39px;height:39px}.older-section>summary{font-size:18px}}
 
+
+/* Identidade premium: lavanda, pérola e verde profundo */
+:root{
+ --g:#65558f;--gd:#44365f;--mint:#eeeafa;--lav:#eeeafb;--peach:#fff1e9;
+ --ink:#29263a;--muted:#777487;--line:#e5e0ee;
+}
+*{-webkit-tap-highlight-color:transparent}
+body{
+ background:radial-gradient(ellipse at 8% 0%,#f7f2ff 0%,transparent 38%),
+ linear-gradient(145deg,#f7f6fa 0%,#efedf6 52%,#f5f3f8 100%);
+ color:var(--ink);letter-spacing:.005em;
+}
+header{
+ position:relative;overflow:hidden;
+ padding:28px 19px 30px;
+ background:radial-gradient(circle at 88% 4%,#b9a9d9 0%,transparent 31%),
+ linear-gradient(130deg,#302846 0%,#55456f 52%,#75648e 100%);
+ border-radius:0 0 32px 32px;
+ box-shadow:0 16px 38px #3028462b;
+}
+header:after{
+ content:"";position:absolute;left:18px;right:18px;bottom:0;height:1px;
+ background:linear-gradient(90deg,transparent,#ffffff80,transparent)
+}
+.brand{font-size:28px;font-weight:850;letter-spacing:-.8px}
+.sub{font-size:13px;letter-spacing:.02em;color:#eee9f7}
+.share{
+ width:43px;height:43px;display:grid;place-items:center;
+ border:1px solid #ffffff55;background:#ffffff1b;border-radius:15px;
+ box-shadow:inset 0 1px #ffffff30;color:#fff
+}
+.who{
+ margin-top:19px;min-height:49px;padding:13px 15px;
+ background:#ffffffed;color:#40364f;border:1px solid #ffffffaa;
+ border-radius:16px;box-shadow:0 5px 18px #21172a22;font-weight:650
+}
+#status{border-radius:13px;background:#fff8e8;color:#765b32;padding:10px 13px}
+main{max-width:850px;padding:20px 16px 54px}
+h2{font-size:21px;font-weight:820;letter-spacing:-.55px;color:#302b40}
+.subtext,.note{color:#817d8e;font-size:14px;line-height:1.6}
+.panel,.stat,.person,.history,.task-card,.weekly-card{
+ border:1px solid #e5e0ec;border-radius:24px;
+ box-shadow:0 10px 28px #3c31500d,0 2px 5px #3c315008;
+}
+.stat{
+ position:relative;overflow:hidden;padding:18px 16px;
+ background:linear-gradient(145deg,#fff 0%,#f6f2fc 100%)
+}
+.stat:before{
+ content:"";position:absolute;right:-17px;top:-22px;width:72px;height:72px;
+ border-radius:50%;background:#e9e1f5;opacity:.55
+}
+.stat strong{position:relative;color:#65558f;font-size:31px;letter-spacing:-1px}
+.stat span{position:relative;color:#777487;font-weight:650}
+.stat:nth-child(2){background:linear-gradient(145deg,#fffaf2,#fff)}
+.stat:nth-child(3){background:linear-gradient(145deg,#f3effb,#fff)}
+.stat:nth-child(4){background:linear-gradient(145deg,#f0f5f3,#fff)}
+.tabs{gap:8px;padding:5px 0 11px}
+.tab{
+ padding:10px 15px;border:1px solid #e5e0ed;border-radius:14px;
+ background:#ffffffc9;color:#625d70;font-weight:700;
+ box-shadow:0 2px 6px #33294b08
+}
+.tab.active{
+ color:white;border-color:#5b4b78;
+ background:linear-gradient(135deg,#4b3d65,#78658f);
+ box-shadow:0 5px 13px #55456f30
+}
+.tasklist{gap:13px}
+.task-card{
+ border-radius:22px;background:#fff;overflow:hidden;
+ transition:box-shadow .2s ease,transform .2s ease
+}
+.task-card>summary{
+ min-height:88px;padding:17px 16px;
+ background:linear-gradient(110deg,#f3effa 0%,#fff 82%);
+}
+.task-card.completed>summary{background:linear-gradient(110deg,#edf5f0,#fff 88%)}
+.task-card.overdue>summary{background:linear-gradient(110deg,#fff1e9,#fffaf7 88%)}
+.task-emoji{
+ width:45px;height:45px;border-radius:16px;
+ background:linear-gradient(145deg,#eee8fa,#f8f5fc);
+ box-shadow:inset 0 1px #fff,0 3px 8px #55456f12;
+}
+.task-card.completed .task-emoji{background:linear-gradient(145deg,#e2f1e8,#f6fbf7)}
+.task-card.overdue .task-emoji{background:linear-gradient(145deg,#ffe8dc,#fff7f2)}
+.task-title{font-size:17px;font-weight:800;color:#302b40}
+.task-summary-meta{color:#817d8e}
+.state{padding:7px 11px;font-size:11px;letter-spacing:.015em}
+.state.done{background:#e7f3eb;color:#326b50}
+.state.pending{background:#fff0d8;color:#8a6128}
+.task-card .task-detail{background:linear-gradient(180deg,#fff,#fcfbfe);padding:17px}
+.task-card select,.task-card .btn,input,select{
+ border-radius:15px;border-color:#e3deeb
+}
+.task-card select{background:#fff}
+.btn{
+ border-radius:15px;padding:12px 15px;
+ background:#eeeafa;color:#4b3d65;font-weight:800;
+ box-shadow:0 3px 8px #44365f0b
+}
+.primary{
+ background:linear-gradient(135deg,#514269,#76628e);
+ color:white;box-shadow:0 7px 16px #51426930
+}
+.older-section{
+ border:1px solid #e1d9ef;
+ background:linear-gradient(135deg,#f0ebf8,#faf8fd);
+ box-shadow:0 9px 24px #5142690d
+}
+.older-section>summary{font-size:18px;color:#453858}
+.weekly-card{
+ padding:19px;background:linear-gradient(135deg,#f0ebf8 0%,#fff 55%,#edf5ef 100%)
+}
+.weekly-metric{border:1px solid #e8e2ef;box-shadow:0 3px 9px #44365f08}
+.weekly-metric strong{color:#5b4b78}
+.person{
+ padding:18px;background:linear-gradient(120deg,#fff,#f7f4fb);
+}
+.person summary{color:#302b40}
+.history{border-radius:22px;overflow:hidden}
+.history>summary{background:linear-gradient(100deg,#f3effa,#fff);color:#3b334d}
+.history-person{border-color:#e6e0ed;background:#fbfaff;border-radius:15px}
+.empty{background:#fff;border-color:#ddd6e9;color:#817d8e}
+input,select{background:#fff;box-shadow:0 2px 5px #40334d05}
+@media(hover:hover){
+ .task-card:hover,.person:hover{box-shadow:0 13px 30px #3c315018}
+ .btn:hover{filter:brightness(.98);transform:translateY(-1px)}
+}
+
 </style></head>
 <body>
 <header><div class="top"><div><div class="brand">Casa em Ordem</div><div class="sub">Organização da casa, em equipe.</div></div><button class="share" id="shareBtn" aria-label="Compartilhar">↗</button></div>
