@@ -45,7 +45,7 @@ async function ensureSupabase(){
  if(window.supabase?.createClient)return;
  const sources=["https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2","https://unpkg.com/@supabase/supabase-js@2"];
  for(const src of sources){
-  msg("Carregando serviço de conexão…");
+  const statusEl=document.getElementById("status"); if(statusEl) statusEl.textContent="Carregando serviço de conexão…";
   try{
    await new Promise((resolve,reject)=>{
     const script=document.createElement("script");script.src=src;script.async=true;
