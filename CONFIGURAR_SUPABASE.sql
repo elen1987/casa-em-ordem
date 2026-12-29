@@ -85,3 +85,13 @@ drop policy if exists "Membros registram refeições" on public.daily_meal_logs;
 create policy "Membros registram refeições"
  on public.daily_meal_logs for insert to authenticated
  with check(public.is_household_member(household_id));
+
+
+-- Permissões para o resumo familiar que consulta laundry_stage_logs.
+-- Mantém o acesso restrito aos membros da própria casa.
+grant select on public.laundry_stage_logs to authenticated;
+alter table public.laundry_stage_logs enable row level security;
+drop policy if exists "Membros consultam etapas de lavanderia" on public.laundry_stage_logs;
+create policy "Membros consultam etapas de lavanderia"
+ on public.laundry_stage_logs for select to authenticated
+ using (public.is_household_member(household_id));
