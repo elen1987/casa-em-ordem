@@ -240,7 +240,42 @@ header{background:radial-gradient(circle at 88% 4%,#b76c80 0%,transparent 32%),l
 .task-card>summary{background:linear-gradient(110deg,#f8e9ee 0%,#fff 84%)}.task-card.completed>summary{background:linear-gradient(110deg,#edf5f0,#fff 88%)}.task-card.overdue>summary{background:linear-gradient(110deg,#fff0e9,#fffaf7 88%)}
 .task-emoji{background:linear-gradient(145deg,#f1dfe5,#fbf5f6)}.btn.primary{background:linear-gradient(135deg,#65233b,#9b4b63);box-shadow:0 7px 16px #65233b30;color:#fff}
 .stat strong,.weekly-metric strong{color:#7b2945}
-\n/* Categorias expansíveis na própria tela */\n.sector-wrap{min-width:0}.sector-card{width:100%;position:relative;min-height:132px;transition:transform .18s ease,box-shadow .18s ease}.sector-card.expanded{border-color:#c9a8b5;box-shadow:0 10px 25px #65233b20;outline:2px solid #ead5dc}.sector-toggle{position:absolute;right:13px;top:12px;width:25px;height:25px;border-radius:9px;background:#ffffffb8;display:grid;place-items:center;font-size:18px;color:#7b2945}.sector-inline{grid-column:1/-1;margin-top:9px;padding:10px;border:1px solid #eadde1;border-radius:18px;background:#fff9fb;box-shadow:inset 0 2px 8px #54263808}.sector-inline .tasklist{gap:9px}.sector-inline .task-card>summary{min-height:72px;padding:12px}.sector-inline .task-title{font-size:15px}.sector-inline .task-emoji{width:37px;height:37px;font-size:19px}\n</style><!-- Empacotamento Netlify atualizado -->
+\n/* Categorias expansíveis na própria tela */\n.sector-wrap{min-width:0}.sector-card{width:100%;position:relative;min-height:132px;transition:transform .18s ease,box-shadow .18s ease}.sector-card.expanded{border-color:#c9a8b5;box-shadow:0 10px 25px #65233b20;outline:2px solid #ead5dc}.sector-toggle{position:absolute;right:13px;top:12px;width:25px;height:25px;border-radius:9px;background:#ffffffb8;display:grid;place-items:center;font-size:18px;color:#7b2945}.sector-inline{grid-column:1/-1;margin-top:9px;padding:10px;border:1px solid #eadde1;border-radius:18px;background:#fff9fb;box-shadow:inset 0 2px 8px #54263808}.sector-inline .tasklist{gap:9px}.sector-inline .task-card>summary{min-height:72px;padding:12px}.sector-inline .task-title{font-size:15px}.sector-inline .task-emoji{width:37px;height:37px;font-size:19px}\n
+/* Redesign vibrante: ambientes, atividades e datas */
+:root{--g:#7136a5;--gd:#48216f;--mint:#e6f8ee;--lav:#eee5ff;--peach:#ffe8df;--ink:#29213a;--muted:#71677d;--line:#e4d9ef}
+body{background:radial-gradient(circle at 5% 5%,#ffe4ef 0,transparent 27%),radial-gradient(circle at 96% 20%,#e1eaff 0,transparent 28%),linear-gradient(145deg,#f8f4ff 0%,#fff7f1 48%,#f0f8ff 100%)}
+header{background:radial-gradient(circle at 90% 0%,#ff9fc1 0,transparent 30%),radial-gradient(circle at 8% 100%,#8f6be0 0,transparent 40%),linear-gradient(130deg,#38205e 0%,#6a3292 54%,#a13d78 100%)}
+.sector-grid{gap:13px}
+.sector-card{min-height:138px;border:1px solid #e7d7f2;background:linear-gradient(145deg,#fff 0%,#f0e5ff 100%);box-shadow:0 10px 24px #54306d18;border-radius:24px}
+.sector-card:nth-child(4n+2){background:linear-gradient(145deg,#fff,#ffe4ed);border-color:#f2d3df}
+.sector-card:nth-child(4n+3){background:linear-gradient(145deg,#fff,#e0f7ed);border-color:#cdebdc}
+.sector-card:nth-child(4n){background:linear-gradient(145deg,#fff,#fff0d8);border-color:#f0dfbf}
+.sector-card.expanded{outline:3px solid #b58bd8;border-color:#7540a4;transform:translateY(-2px)}
+.sector-icon{width:52px;height:52px;border-radius:18px;background:#e6d6ff;font-size:29px;box-shadow:0 4px 10px #51316b18}
+.sector-card:nth-child(4n+2) .sector-icon{background:#ffd8e6}
+.sector-card:nth-child(4n+3) .sector-icon{background:#cef2df}
+.sector-card:nth-child(4n) .sector-icon{background:#ffe7b9}
+.sector-name{font-size:17px;color:#38234d}.sector-count{display:block;margin-top:3px}
+.sector-toggle{width:29px;height:29px;background:#fff;color:#7136a5;font-weight:900;box-shadow:0 3px 9px #39214c16}
+.sector-inline{background:linear-gradient(145deg,#fff,#faf5ff);border:1px solid #d9c5eb;border-radius:20px;box-shadow:0 8px 20px #51316b12}
+.task-card{border:1px solid #e4d7f0;box-shadow:0 7px 18px #4c286b12}
+.task-card>summary{background:linear-gradient(110deg,#eee4ff,#fff 86%)}
+.task-card:nth-child(4n+2)>summary{background:linear-gradient(110deg,#ffe8ef,#fff 86%)}
+.task-card:nth-child(4n+3)>summary{background:linear-gradient(110deg,#e4f8ed,#fff 86%)}
+.task-card:nth-child(4n)>summary{background:linear-gradient(110deg,#fff2d9,#fff 86%)}
+.task-card[open]{border-color:#b995d4;box-shadow:0 10px 25px #4c286b1c}
+.task-card .task-detail{background:linear-gradient(180deg,#fff,#fbf8ff)}
+.task-card select{border:1px solid #cdb9e1;background:#fff}
+.task-card .btn.primary{background:linear-gradient(135deg,#65339a,#a23f83);box-shadow:0 7px 15px #7136a53a}
+.state.done{background:#d9f5e5;color:#17643c}.state.pending{background:#fff0c9;color:#805313}
+.verse-card{background:radial-gradient(circle at 100% 0,#f48ab0 0,transparent 34%),radial-gradient(circle at 0 100%,#9877dc 0,transparent 45%),linear-gradient(135deg,#352054,#66358c 62%,#9c477e);border:1px solid #ffffff30;box-shadow:0 14px 32px #45235c35}
+.verse-text{font-size:19px;line-height:1.6}
+#today{background:#e9dcff;color:#55317f;border:1px solid #d7c2f0}
+.stat strong,.weekly-metric strong{color:#7136a5}
+.older-section{background:linear-gradient(135deg,#f1e8ff,#fff6fa);border-color:#dfcbed}
+.history>summary{background:linear-gradient(100deg,#f0e6ff,#fff)}
+@media(hover:hover){.sector-card:hover{transform:translateY(-3px);box-shadow:0 14px 28px #54306d20}}
+</style><!-- Empacotamento Netlify atualizado -->
 </head>
 <body>
 <header><div class="top"><div><div class="brand">Casa em Ordem</div><div class="sub">Organização da casa, em equipe.</div></div><button class="share" id="shareBtn" aria-label="Compartilhar">↗</button></div>
@@ -255,7 +290,7 @@ header{background:radial-gradient(circle at 88% 4%,#b76c80 0%,transparent 32%),l
 <details class="older-section"><summary><span>🌷 Pendências de dias anteriores</span><span class="state pending" id="olderCount">0</span></summary>
 <p class="subtext">Separadas das atividades de hoje. A data original e os dias de atraso ficam preservados.</p>
 <div id="olderTasks" class="tasklist"><div class="empty">Nenhuma pendência antiga.</div></div></details>
-<section class="verse-card"><div class="verse-label">✦ PALAVRA PARA O DIA</div><div class="verse-text">“Tudo quanto fizerdes, fazei-o de todo o coração, como para o Senhor.”</div><div class="verse-ref">Colossenses 3:23</div><div class="verse-note">Que o cuidado com a casa também seja um gesto de amor, serviço e cooperação.</div></section><h2>Resumo semanal</h2>
+<section class="verse-card"><div class="verse-label">✦ PALAVRA PARA O DIA</div><div class="verse-text">“Tudo quanto fizerdes, fazei-o de todo o coração, como para o Senhor e não para homens.”</div><div class="verse-ref">Colossenses 3:23</div><div class="verse-note">Que o cuidado com a casa também seja um gesto de amor, serviço e cooperação.</div></section><h2>Resumo semanal</h2>
 <div id="weeklySummary" class="weekly-card"></div>
 
 <h2>Resumo de hoje por morador</h2><div id="ranking"></div>
