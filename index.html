@@ -56,6 +56,45 @@ header{background:radial-gradient(circle at 88% 8%,#b8a9df 0,transparent 30%),li
 @media(min-width:600px){.task-actions{grid-template-columns:1fr 1fr}}
 
  .older-section{margin:22px 0;padding:0 0 4px;border-radius:22px} .older-section>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none;padding:14px 4px;font-size:1.25rem;font-weight:850;color:var(--ink)} .older-section>summary::-webkit-details-marker{display:none} .older-section>summary::after{content:"＋";font-size:1.25rem;color:var(--muted);margin-left:4px} .older-section[open]>summary::after{content:"−"} .older-section>.subtext{margin:4px 4px 14px}
+
+/* Refinamento visual: cartões amplos, cores pastel e hierarquia da prévia */
+:root{--g:#28785e;--gd:#194f3e;--mint:#e7f5ec;--lav:#eeeafb;--peach:#fff0e9;--ink:#293a35;--muted:#78847e;--line:#dce4df}
+body{background:linear-gradient(135deg,#f1f4f1 0%,#f1eef9 52%,#edf5f0 100%);font-size:16px;line-height:1.5}
+header{padding:25px 18px 27px;border-radius:0 0 30px 30px;background:radial-gradient(circle at 88% 8%,#c7b9e8 0,transparent 34%),linear-gradient(135deg,#214f40 0%,#347c60 58%,#71978a 100%);box-shadow:0 12px 30px #294b3a20}
+.brand{font-size:27px;letter-spacing:-.5px}.sub{font-size:14px}
+main{max-width:820px;padding:18px 16px 48px}
+h2{font-size:21px;letter-spacing:-.35px;margin:27px 2px 12px}
+.subtext,.note{font-size:14px;line-height:1.55;color:#78847e}
+.panel,.stat,.person,.history,.task-card,.weekly-card{border:1px solid #dce5df;border-radius:23px;box-shadow:0 8px 26px #34483b0d}
+.grid{gap:12px}.stat{padding:17px;background:linear-gradient(145deg,#fff,#f7f5ff)}.stat strong{font-size:30px}
+.stat:nth-child(2){background:linear-gradient(145deg,#fff8e9,#fff)}.stat:nth-child(3){background:linear-gradient(145deg,#f0edfb,#fff)}.stat:nth-child(4){background:linear-gradient(145deg,#edf5fb,#fff)}
+.tabs{gap:8px;padding:5px 0 10px}.tab{padding:9px 14px;border-color:#e0e4e0;background:#fff;font-weight:650;color:#53665b}.tab.active{background:#28785e;border-color:#28785e;box-shadow:0 4px 10px #28785e26}
+.tasklist{gap:12px}
+.task-card{border-radius:21px;background:#fff}
+.task-card>summary{min-height:82px;padding:17px 16px;gap:12px;background:linear-gradient(110deg,#f1edfb 0%,#fff 85%);font-size:16px}
+.task-card.completed>summary{background:linear-gradient(110deg,#e8f6ed 0%,#fff 90%)}
+.task-card.overdue>summary{background:linear-gradient(110deg,#fff0e9 0%,#fffaf7 90%)}
+.task-title{font-size:17px;line-height:1.35;gap:11px}
+.task-emoji{width:42px;height:42px;border-radius:15px;font-size:22px;background:#eeeafb}
+.task-summary-meta{font-size:13px;line-height:1.45;margin-top:5px}
+.state{font-size:12px;padding:7px 11px}
+.task-card .task-detail{padding:16px;border-top:1px solid #edf0ed;gap:12px;background:#fff}
+.task-card select{min-height:46px;border-radius:14px}
+.task-card .btn{min-height:46px;border-radius:14px}
+.older-section{margin:24px 0;padding:0 0 5px;border:1px solid #e3def3;background:linear-gradient(135deg,#f0edfb,#f8f6ff);border-radius:23px;overflow:hidden}
+.older-section>summary{padding:17px 16px;font-size:19px;line-height:1.4}
+.older-section>.subtext{padding:0 16px;margin:0 0 15px}
+.older-section #olderTasks{padding:0 12px 13px}
+.weekly-card{padding:18px;background:linear-gradient(135deg,#f0edfb 0%,#fff 55%,#eaf6ef 100%)}
+.weekly-metrics{gap:10px}.weekly-metric{padding:13px 8px;border-radius:17px}
+.person{padding:18px;margin:11px 0;background:linear-gradient(120deg,#fff,#f8f6ff)}
+.history{border-radius:20px}.history>summary{padding:17px 18px;background:linear-gradient(100deg,#f5f1ff,#fff)}
+.empty{padding:19px;border-radius:17px;background:#fff}
+.field label{font-size:14px}
+input,select{min-height:45px;border-radius:14px}
+.btn{border-radius:14px}
+@media(max-width:420px){main{padding:14px 12px 40px}.task-card>summary{padding:15px 13px}.task-title{font-size:16px}.task-emoji{width:39px;height:39px}.older-section>summary{font-size:18px}}
+
 </style></head>
 <body>
 <header><div class="top"><div><div class="brand">Casa em Ordem</div><div class="sub">Organização da casa, em equipe.</div></div><button class="share" id="shareBtn" aria-label="Compartilhar">↗</button></div>
