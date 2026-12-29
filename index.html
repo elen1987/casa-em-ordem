@@ -55,6 +55,7 @@ header{background:radial-gradient(circle at 88% 8%,#b8a9df 0,transparent 30%),li
 .meal-button{background:#e9f4ee}
 @media(min-width:600px){.task-actions{grid-template-columns:1fr 1fr}}
 
+ .older-section{margin:22px 0;padding:0 0 4px;border-radius:22px} .older-section>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none;padding:14px 4px;font-size:1.25rem;font-weight:850;color:var(--ink)} .older-section>summary::-webkit-details-marker{display:none} .older-section>summary::after{content:"＋";font-size:1.25rem;color:var(--muted);margin-left:4px} .older-section[open]>summary::after{content:"−"} .older-section>.subtext{margin:4px 4px 14px}
 </style></head>
 <body>
 <header><div class="top"><div><div class="brand">Casa em Ordem</div><div class="sub">Organização da casa, em equipe.</div></div><button class="share" id="shareBtn" aria-label="Compartilhar">↗</button></div>
@@ -68,9 +69,9 @@ header{background:radial-gradient(circle at 88% 8%,#b8a9df 0,transparent 30%),li
 <h2>Tarefas e pendências</h2><div class="tabs" id="filters"><button class="tab active" data-filter="Todas">Todas</button><button class="tab" data-filter="Cozinha">Cozinha</button><button class="tab" data-filter="Lavanderia">Lavanderia</button><button class="tab" data-filter="Banheiro">Banheiro</button><button class="tab" data-filter="Quartos">Quartos</button><button class="tab" data-filter="Área externa">Área externa</button><button class="tab" data-filter="Cães">Cães</button><button class="tab" data-filter="Organização">Organização</button></div>
 <div class="section-head"><h2>Atividades de hoje</h2><span class="state done">Hoje</span></div>
 <div id="taskList" class="tasklist"><div class="empty">Carregando…</div></div>
-<div class="section-head"><h2>🌷 Pendências de dias anteriores</h2><span class="state pending" id="olderCount">0</span></div>
+<details class="older-section"><summary><span>🌷 Pendências de dias anteriores</span><span class="state pending" id="olderCount">0</span></summary>
 <p class="subtext">Separadas das atividades de hoje. A data original e os dias de atraso ficam preservados.</p>
-<div id="olderTasks" class="tasklist"><div class="empty">Nenhuma pendência antiga.</div></div>
+<div id="olderTasks" class="tasklist"><div class="empty">Nenhuma pendência antiga.</div></div></details>
 <h2>💜 Resumo semanal</h2>
 <div id="weeklySummary" class="weekly-card"></div>
 
