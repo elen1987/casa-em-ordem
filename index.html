@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#16734b"><title>Casa em Ordem</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="this.onerror=null;this.src='https://unpkg.com/@supabase/supabase-js@2'"></script>
 <style>
 :root{--g:#176747;--gd:#104b38;--mint:#e2f0e8;--paper:#e8eeea;--ink:#20382e;--muted:#687a70;--line:#d5e1d9;--white:#fff;--done:#dff0e5;--done-line:#4b9b70;--open:#fff0d9;--open-line:#d69a4e;--accent:#e7e4f4}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#e2e9e4 0%,#edf1ed 45%,#e5ebe6 100%);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
@@ -39,7 +39,9 @@ main{max-width:760px;margin:auto;padding:16px 14px 40px}h2{font-size:19px;margin
 </section></main>
 <script>
 const URL="https://tbpigbdxqchbpyomsohs.supabase.co",KEY="sb_publishable-FY6nZoJNQUkguW0ma6TCbA_aD6SPt1e",HID="af9b227e-f370-4f0a-ae7e-07141e708427";
-const db=supabase.createClient(URL,KEY),$=id=>document.getElementById(id),TZ="America/Campo_Grande";
+const $=id=>document.getElementById(id),TZ="America/Campo_Grande";
+if(!window.supabase){$("status").textContent="Não foi possível carregar o serviço de conexão. Atualize a página ou tente novamente em instantes.";throw new Error("Supabase JS não carregou pelos CDNs disponíveis.");}
+const db=supabase.createClient(URL,KEY);
 let userId=null,members=[],tasks=[],instances=[],meals=[],filter="Todas",busy=false;
 const dateNow=()=>new Intl.DateTimeFormat("en-CA",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
 const dateLabel=d=>new Date(d+"T12:00:00").toLocaleDateString("pt-BR",{timeZone:TZ,weekday:"long",day:"2-digit",month:"long",year:"numeric"});
