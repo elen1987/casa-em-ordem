@@ -61,10 +61,45 @@ function renderSummary(){let today=dateNow(),tod=instances.filter(x=>x.scheduled
 function renderHistory(){let dates=[...new Set([...instances.map(x=>x.scheduled_date),...meals.map(x=>x.meal_date)])].sort((a,b)=>b.localeCompare(a));$("history").innerHTML=dates.map(d=>{let rows=instances.filter(x=>x.scheduled_date===d),ms=meals.filter(x=>x.meal_date===d),completed=rows.filter(x=>x.status==="completed"),pending=rows.filter(x=>x.status!=="completed"),groups=members.map(m=>{let ts=completed.filter(x=>x.completed_by_member_id===m.id),rs=ms.filter(x=>x.member_id===m.id);return {m,ts,rs,n:ts.length+rs.length}}).filter(g=>g.n>0);let groupsHtml=groups.map(g=>'<details class="history-person"><summary><span>'+esc(g.m.display_name)+'</span><span class="history-count">'+g.n+' atividades</span></summary><div class="history-items">'+g.ts.map(x=>'<div class="line"><span>'+esc(taskName(x.task_id))+'</span><span class="state done">Feita</span></div>').join("")+g.rs.map(x=>'<div class="line"><span>'+esc(x.meal_type)+'</span><span class="state done">Registrada</span></div>').join("")+'</div></details>').join("");let pendingHtml=pending.length?'<details class="history-person"><summary><span>Atividades que ficaram em aberto</span><span class="history-count">'+pending.length+' pendentes</span></summary><div class="history-items">'+pending.map(x=>'<div class="line"><span>'+esc(taskName(x.task_id))+'</span><span class="state pending">Pendente</span></div>').join("")+'</div></details>':"";return '<details class="history"><summary><span class="history-day">'+esc(dateLabel(d))+'</span><span class="history-total">'+completed.length+' feitas · '+pending.length+' pendentes · '+groups.length+' moradores</span></summary><div class="history-body">'+(groupsHtml+pendingHtml||'<div class="empty">Nenhum registro neste dia.</div>')+'</div></details>'}).join("")||'<div class="empty">O histórico aparecerá aqui.</div>'}
 function render(){renderTasks();renderMeals();renderSummary();renderHistory()}
 async function refresh(){await loadInstances();await loadMeals();render()}
-async function start(session){userId=session.user.id;$("login").classList.add("hidden");$("app").classList.remove("hidden");try{await loadMembers();await loadTasks();await loadInstances();await loadMeals();render();msg("Conectado. Painel atualizado.")}catch(e){msg("Falha ao carregar: "+e.message,true)}}
-$("loginBtn").onclick=async()=>{let r=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(r.error){msg("Falha no acesso: "+r.error.message,true);return}await start(r.data.session)};
+async function start(session){
+ userId=session.user.id;
+ try {
+  await loadMembers(); await loadTasks(); await loadInstances(); await loadMeals();
+  $("login").classList.add("hidden"); $("app").classList.remove("hidden");
+  render(); msg("Conectado. Painel atualizado.");
+ } catch(e) {
+  console.error("Falha ao carregar dados da casa:",e);
+  msg("Acesso confirmado, mas houve erro ao carregar os dados: "+(e.message||"verifique as permissões do Supabase."),true);
+ }
+}
+$("loginBtn").onclick=async()=>{
+ const button=$("loginBtn"); button.disabled=true; button.textContent="Entrando…";
+ try {
+  const {data,error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});
+  if(error) throw error;
+  if(!data?.session) throw new Error("O serviço não retornou uma sessão. Tente novamente.");
+  await start(data.session);
+ } catch(e) {
+  console.error("Falha no login:",e);
+  msg("Não foi possível entrar: "+(e.message||"verifique a conexão e os dados de acesso."),true);
+ } finally { button.disabled=false; button.textContent="Entrar"; }
+};
 $("filters").onclick=e=>{let b=e.target.closest("[data-filter]");if(!b)return;filter=b.dataset.filter;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));renderTasks()};
 document.querySelectorAll("[data-meal]").forEach(b=>b.onclick=()=>addMeal(b.dataset.meal));
 $("shareBtn").onclick=async()=>{let url=location.href;try{if(navigator.share)await navigator.share({title:"Casa em Ordem",text:"Acesse o aplicativo da família:",url});else{await navigator.clipboard.writeText(url);msg("Link copiado para compartilhar.")}}catch(e){if(e.name!=="AbortError")msg("Não foi possível compartilhar.",true)}};
-(async()=>{let r=await db.auth.getSession();if(r.data.session)await start(r.data.session);else msg("Entre para acessar o painel compartilhado da família.")})();
+(async()=>{
+ msg("Verificando conexão com o serviço da família…");
+ try {
+  const result=await Promise.race([
+   db.auth.getSession(),
+   new Promise((_,reject)=>setTimeout(()=>reject(new Error("A conexão está demorando. Você pode tentar entrar novamente.")),7000))
+  ]);
+  if(result.error) throw result.error;
+  if(result.data?.session) await start(result.data.session);
+  else msg("Conexão inicializada. Entre com seu acesso da família.");
+ } catch(e) {
+  console.error("Inicialização:",e);
+  msg(e.message||"Não foi possível iniciar a conexão. Atualize a página.",true);
+ }
+})();
 </script></body></html>
